@@ -1,0 +1,86 @@
+
+> droidpilot-relay@0.1.0 test
+> node --import tsx --test test/*.test.ts
+
+TAP version 13
+# Subtest: device registration requires the setup key
+ok 1 - device registration requires the setup key
+  ---
+  duration_ms: 74.992244
+  type: 'test'
+  ...
+# Subtest: websocket rejects bad credentials and accepts the device token
+ok 2 - websocket rejects bad credentials and accepts the device token
+  ---
+  duration_ms: 13.906143
+  type: 'test'
+  ...
+# Subtest: unauthenticated MCP request gets 401 with resource metadata pointer
+ok 3 - unauthenticated MCP request gets 401 with resource metadata pointer
+  ---
+  duration_ms: 13.31499
+  type: 'test'
+  ...
+# Subtest: dynamic client registration is restricted to allowed redirect hosts
+ok 4 - dynamic client registration is restricted to allowed redirect hosts
+  ---
+  duration_ms: 20.133604
+  type: 'test'
+  ...
+# Subtest: authorize -> pairing code -> token (PKCE), codes are single use
+ok 5 - authorize -> pairing code -> token (PKCE), codes are single use
+  ---
+  duration_ms: 38.577497
+  type: 'test'
+  ...
+# Subtest: MCP: tools/list, relay-local status, routed calls, images, errors, timeout+cancel
+ok 6 - MCP: tools/list, relay-local status, routed calls, images, errors, timeout+cancel
+  ---
+  duration_ms: 1678.010175
+  type: 'test'
+  ...
+# Subtest: offline device produces an honest error, reconnect restores service
+ok 7 - offline device produces an honest error, reconnect restores service
+  ---
+  duration_ms: 136.586679
+  type: 'test'
+  ...
+# Subtest: refresh token rotation, reuse detection revokes the grant
+ok 8 - refresh token rotation, reuse detection revokes the grant
+  ---
+  duration_ms: 7.81032
+  type: 'test'
+  ...
+# Subtest: re-pair, then "revoke sessions" from the phone cuts Claude off
+ok 9 - re-pair, then "revoke sessions" from the phone cuts Claude off
+  ---
+  duration_ms: 22.290102
+  type: 'test'
+  ...
+# Subtest: relay restart with wiped state: signed device credential still connects
+ok 10 - relay restart with wiped state: signed device credential still connects
+  ---
+  duration_ms: 109.863512
+  type: 'test'
+  ...
+# Subtest: public client (DCR with token_endpoint_auth_method none, as Claude registers) and loopback ports
+ok 11 - public client (DCR with token_endpoint_auth_method none, as Claude registers) and loopback ports
+  ---
+  duration_ms: 12.996294
+  type: 'test'
+  ...
+# Subtest: tool catalog matches the Android executor
+ok 12 - tool catalog matches the Android executor
+  ---
+  duration_ms: 2.557347
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2971.705934

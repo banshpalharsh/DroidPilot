@@ -1,0 +1,4 @@
+# Offline Kotlin type-check of non-Compose Android sources
+# kotlinc 2.0.21 (Gradle-bundled) against android-35 android.jar + signature stubs for androidx/okhttp
+# Sun Dec 13 19:52:11 UTC 2026
+exit=0

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidPilot</string>
+    <string name="a11y_label">DroidPilot automation</string>
+    <string name="a11y_summary">Lets your paired Claude read the screen and perform taps, swipes and text entry while the DroidPilot agent is running.</string>
+    <string name="a11y_description">DroidPilot reads the on-screen accessibility tree, performs gestures and global actions (Back, Home) and can take screenshots, only in response to requests from the AI assistant you paired with your own relay. Sensitive actions such as sending, paying, deleting or installing require your confirmation. Stop the agent or disable this service at any time.</string>
+</resources>

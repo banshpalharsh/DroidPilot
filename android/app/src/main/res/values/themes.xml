@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DroidPilot" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dp_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.DroidPilot.Dialog" parent="android:Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+    </style>
+    <style name="Theme.DroidPilot.Translucent" parent="android:Theme.Translucent.NoTitleBar" />
+    <color name="dp_bg">#0B0E14</color>
+    <color name="dp_accent">#3DDC97</color>
+</resources>

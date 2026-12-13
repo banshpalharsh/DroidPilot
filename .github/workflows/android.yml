@@ -1,0 +1,58 @@
+name: Android APK
+
+on:
+  push:
+    paths: ["android/**", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["android/**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEYSTORE: ${{ secrets.DROIDPILOT_KEYSTORE_B64 != '' }}
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleDebug
+        env:
+          DROIDPILOT_VERSION_CODE: ${{ github.run_number }}
+
+      # Optional stable signing: add repository secrets DROIDPILOT_KEYSTORE_B64, DROIDPILOT_KEYSTORE_PASSWORD,
+      # DROIDPILOT_KEY_ALIAS, DROIDPILOT_KEY_PASSWORD (see INSTALLATION.md). Without them only the debug APK is built.
+      - name: Build signed release APK
+        if: ${{ env.HAS_KEYSTORE == 'true' }}
+        env:
+          DROIDPILOT_VERSION_CODE: ${{ github.run_number }}
+          DROIDPILOT_KEYSTORE_PASSWORD: ${{ secrets.DROIDPILOT_KEYSTORE_PASSWORD }}
+          DROIDPILOT_KEY_ALIAS: ${{ secrets.DROIDPILOT_KEY_ALIAS }}
+          DROIDPILOT_KEY_PASSWORD: ${{ secrets.DROIDPILOT_KEY_PASSWORD }}
+        run: |
+          echo "${{ secrets.DROIDPILOT_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/droidpilot.jks"
+          export DROIDPILOT_KEYSTORE_PATH="$RUNNER_TEMP/droidpilot.jks"
+          ./gradlew --no-daemon assembleRelease
+        shell: bash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: droidpilot-apk
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

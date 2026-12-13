@@ -1,0 +1,19 @@
+# Render Blueprint: New → Blueprint → select this repo. Free plan; see CLAUDE_SETUP.md for limits.
+services:
+  - type: web
+    name: droidpilot-relay
+    runtime: node
+    plan: free
+    rootDir: relay
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: RELAY_SECRET
+        generateValue: true
+      - key: RELAY_SETUP_KEY
+        sync: false        # you type this in the Render dashboard; you will enter it once in the app
+      - key: STATE_FILE
+        value: /tmp/droidpilot-state.json

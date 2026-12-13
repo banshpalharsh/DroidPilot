@@ -1,0 +1,17 @@
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+.idea/
+*.iml
+# Relay
+relay/node_modules/
+relay/dist/
+relay/data/
+relay/.env
+# OS
+.DS_Store
